@@ -71,7 +71,7 @@ def first_skill(app, plugin, prompt, cfg):
                 if c["type"] == "tool_use" and c["name"] == "Skill":
                     skill = c["input"].get("skill", "").split(":")[-1]
                     break
-    if skill:
+    if skill is not None:
         return skill
     if result is None or (result.get("is_error") and result.get("subtype") != "error_max_turns"):
         if "authenticate" in str(result and result.get("result")):
