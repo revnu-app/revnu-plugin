@@ -7,7 +7,7 @@ Runs `claude -p` (Sonnet) in a throwaway SaaS repo with only the given plugin lo
 no hooks and no MCP servers, and records the first Skill call. Auth comes from your
 user settings' apiKeyHelper/env when set, otherwise your normal login.
 """
-import argparse, collections, concurrent.futures as cf, json, subprocess, tempfile
+import argparse, collections, concurrent.futures as cf, json, os, subprocess, tempfile
 from pathlib import Path
 
 PROMPTS = [
@@ -40,28 +40,43 @@ def make_app(root):
     return app
 
 
-def settings():
+def settings(root):
     user = Path.home() / ".claude/settings.json"
     s = json.loads(user.read_text()) if user.exists() else {}
-    return json.dumps({"disableAllHooks": True, **{k: s[k] for k in ("apiKeyHelper", "env") if k in s}})
+    path = root / "settings.json"
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w") as f:
+        json.dump({"disableAllHooks": True, **{k: s[k] for k in ("apiKeyHelper", "env") if k in s}}, f)
+    return str(path)
 
 
 def first_skill(app, plugin, prompt, cfg):
     cmd = ["claude", "-p", prompt, "--plugin-dir", plugin, "--setting-sources", "project", "--settings", cfg,
            "--strict-mcp-config", "--model", "sonnet", "--max-turns", "2", "--output-format", "stream-json",
            "--verbose", "--no-session-persistence", "--permission-mode", "default"]
-    out = subprocess.run(cmd, cwd=app, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=400).stdout
+    try:
+        out = subprocess.run(cmd, cwd=app, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=400).stdout
+    except subprocess.TimeoutExpired:
+        return "(timeout)"
+    skill, result = None, None
     for line in out.splitlines():
         try:
             e = json.loads(line)
         except ValueError:
             continue
-        if e.get("type") == "result" and "authenticate" in str(e.get("result")):
-            raise SystemExit(f"claude failed: {e.get('result')}")
-        if e.get("type") == "assistant":
+        if e.get("type") == "result":
+            result = e
+        if e.get("type") == "assistant" and skill is None:
             for c in e["message"]["content"]:
                 if c["type"] == "tool_use" and c["name"] == "Skill":
-                    return c["input"].get("skill", "").split(":")[-1]
+                    skill = c["input"].get("skill", "").split(":")[-1]
+                    break
+    if skill:
+        return skill
+    if result is None or (result.get("is_error") and result.get("subtype") != "error_max_turns"):
+        if "authenticate" in str(result and result.get("result")):
+            raise SystemExit(f"claude failed: {result.get('result')}")
+        return "(error)"
     return None
 
 
@@ -72,7 +87,8 @@ def main():
     ap.add_argument("--kind", action="append", help="only these prompt kinds")
     a = ap.parse_args()
     arms = dict(x.split("=", 1) for x in a.arm)
-    app, cfg = make_app(Path(tempfile.mkdtemp())), settings()
+    root = Path(tempfile.mkdtemp())
+    app, cfg = make_app(root), settings(root)
     jobs = [(arm, i) for arm in arms for i, p in enumerate(PROMPTS) for _ in range(a.reps) if not a.kind or p[0] in a.kind]
     with cf.ThreadPoolExecutor(6) as ex:
         fired = list(ex.map(lambda j: first_skill(app, str(Path(arms[j[0]]).resolve()), PROMPTS[j[1]][1], cfg), jobs))
