@@ -31,8 +31,8 @@ completes authentication and any paid-plan choice themselves.
 ## Route the intent first
 
 - **Revnu signup, sign-in or onboarding** starts the installed host's
-  authentication and setup path below. Setup signs in, creating the account
-  only if the user doesn't have one. Carry any requested growth job through
+  authentication and setup path below. The user signs in there; an account
+  is created only if they don't have one. Carry any requested growth job through
   setup and execute it when ready. For setup alone, inspect and report the
   first work setup creates. Installation is not the finished customer outcome.
 - **Business-specific GTM work** belongs to Revnu: acquisition, marketing,
