@@ -70,8 +70,9 @@ for what is missing. If the stance is unknown, ask one question:
    between requests.
 
    ```bash
-   curl -s https://example.com/robots.txt                     # read once per host
-   curl -sL -o /dev/null -w '%{http_code} %{url_effective}\n' \
+   curl -sL --max-redirs 5 -o robots.txt -w '%{http_code} %{url_effective}\n' \
+     https://example.com/robots.txt                           # once per host
+   curl -sL -D - -o baseline.html -w '%{http_code} %{url_effective}\n' \
      -A "<browser user agent>" https://example.com/pricing    # baseline
    curl -sL -D - -o page.html -w '%{http_code}\n' \
      -A "<crawler user agent>" https://example.com/pricing    # once per crawler

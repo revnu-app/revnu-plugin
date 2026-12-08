@@ -79,7 +79,10 @@ Anthropic's current page; don't recommend rules for it.
 ## User agents to test with
 
 Send these with `curl -A`. `Google-Extended` and `Applebot-Extended` are
-robots.txt tokens only: evaluate robots.txt for them, don't fetch.
+robots.txt tokens only: evaluate robots.txt for them, don't fetch. Vendors
+document the product tokens; most full strings below are built around them
+(see sources.md), so a site that matches the exact string may treat the
+real crawler differently. `Bytespider`'s string is from third-party reports.
 
 | Token | User agent |
 |---|---|
@@ -99,7 +102,7 @@ robots.txt tokens only: evaluate robots.txt for them, don't fetch.
 | `Meta-ExternalAgent` | `meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/web-crawlers)` |
 | `Meta-ExternalFetcher` | `meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/web-crawlers)` |
 | `CCBot` | `CCBot/2.0 (https://commoncrawl.org/faq/)` |
-| `Bytespider` | `Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; https://zhanzhang.toutiao.com/)` |
+| `Bytespider` (unverified) | `Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; https://zhanzhang.toutiao.com/)` |
 
 ## How robots.txt is read
 

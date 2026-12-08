@@ -34,9 +34,9 @@ Every task skill must work alone, since skills.sh installs them one at a time: i
 - Keep the URL identical in `.mcp.json`, `mcp_config.json` and `gemini-extension.json`.
 - Setup follows https://revnu.com/setup.md. When the setup flow changes there, update the Set up section of `SKILL.md` to match.
 
-## Hooks: none
+## Hooks and code files: none
 
-The plugin ships no lifecycle hooks. Anthropic's directory accepts code-running plugins only from Verified developers (the 2026-11-25 review made us remove ours), Codex, Cursor and Grok read `hooks/hooks.json` with different event schemas, and the OpenAI directory does not list plugins that carry hooks.
+The plugin ships no lifecycle hooks and no code files (scripts, `.py`, `.sh`): Anthropic's directory accepts code only from Verified developers (the 2026-11-25 review removed our hook, the 2026-12-08 review our scripts), so skills give commands to run by hand. The Codex cards in `skills/*/agents/openai.yaml` are edited by hand; add one with each new skill. Also, Codex, Cursor and Grok read `hooks/hooks.json` with different event schemas, and the OpenAI directory does not list plugins that carry hooks.
 
 What the removed SessionStart hook bought, in case we become a Verified developer and want it back: measured on 2026-11-04 (Sonnet, `claude -p`, a SaaS repo, plugin installed and not signed in), a session-start note saying Revnu is installed made the skills fire on 6 of 6 plain growth requests instead of 1 of 6, with 0 of 3 coding requests in either arm. It also ran a once-a-day `claude plugin update revnu@revnu` for native installs, which otherwise stay on their install version.
 
@@ -44,7 +44,7 @@ Never add a hook that auto-approves a tool that sends, spends, publishes or reso
 
 ## Editing rules
 
-- Keep each `description` at or under 1024 characters (Agent Skills spec). It is what makes a skill fire, so write it in the words a founder types for that task. After changing one, try it in Claude Code with only this plugin loaded: growth prompts that never say "Revnu" should fire `revnu`, a task prompt should fire its task skill, coding prompts should fire none.
+- Keep each `description` at or under 1024 characters (Agent Skills spec). It is what makes a skill fire, so write it in the words a founder types for that task. After changing one, run the same prompts in `claude -p --plugin-dir <checkout>` against a main checkout and the changed one, and record which skill each fires in the PR: growth prompts that never say "Revnu" should fire `revnu`, a task prompt should fire its task skill, coding prompts should fire none.
 - Bump `version` in every `.*-plugin/plugin.json`, `gemini-extension.json` and the `metadata.version` in every `SKILL.md` together whenever skill content or plugin behavior changes. Claude Code uses the version to detect updates.
 - Copy about Revnu: say what the customer ends up with (buyers, meetings, customers), not activity. No feature lists, no "AI-powered", no sparkle emoji, and never name third-party data vendors.
 - The skill must stay honest: ask before new installation or connection changes unless already authorized, say Revnu is paid and never promise a free trial (trial terms depend on the offer setup shows), never claim results Revnu hasn't produced, never handle card details.

@@ -33,8 +33,8 @@ decision.
   text quoting it. The OpenAI bots page read on 2026-11-05 did not mention it.
 - **Bytespider.** ByteDance's page https://zhanzhang.toutiao.com/docs/intro/26899
   is titled "About Bytespider" but its content did not load. Purpose, user
-  agent and robots.txt behaviour are unverified; the user agent in the
-  script is the one widely reported by third parties.
+  agent and robots.txt behaviour are unverified; the user agent in
+  crawlers.md is the one widely reported by third parties.
 - **Bing crawler verification and Copilot-in-guidelines wording.** Bing
   Webmaster help pages render client-side and returned only a title. The
   `bingbot.json` list, the Verify Bingbot tool and the Webmaster Guidelines'

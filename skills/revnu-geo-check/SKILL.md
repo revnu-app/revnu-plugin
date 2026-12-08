@@ -106,13 +106,17 @@ exists (see step 7), read it so this run can be compared with it.
    control flag, full answer text and cited URLs.
 
 5. **Tally.** Count from the log, controls apart, skipping runs with an
-   `error` (report how many failed). A mention is the brand name or an alias
-   as a whole word, case-insensitive; a citation is a cited URL on the
-   business's domain or a subdomain. Report:
+   `error` (report how many failed). Count with a script over the JSONL
+   (`jq` or an inline one-off), not by eye. A mention is the brand name, an
+   alias or the domain in the answer text, as a whole word,
+   case-insensitive; a citation is a cited URL on the business's domain or
+   a subdomain. Match each competitor the same way, by its names and
+   domain. Report:
    - mention and citation rates per surface and per family, as k/n with a
      95% Wilson interval: with p = k/n and z = 1.96,
-     (p + z²/2n ± z·√(p(1−p)/n + z²/4n²)) / (1 + z²/n);
-   - the same mention rate for each competitor;
+     (p + z²/2n ± z·√(p(1−p)/n + z²/4n²)) / (1 + z²/n); write
+     `n/a (0 runs)` when n is 0;
+   - the same mention and citation rates for each competitor;
    - the most-cited domains;
    - prompts where a competitor appears and the business never does;
    - control results.
