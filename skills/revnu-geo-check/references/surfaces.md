@@ -128,8 +128,8 @@ separately and say who collected them.
 ```
 
 `control` is `null`, `"positive"` or `"negative"`. A failed call gets an
-`error` string and no `answer`; `tally.py` skips it and prints the failure
-count, which belongs in the report. `scripts/tally.py` reads `surface`, `prompt_id`, `family`,
+`error` string and no `answer`; the tally skips it, and the failure count
+belongs in the report. The tally reads `surface`, `prompt_id`, `family`,
 `control`, `answer` and `citations`.
 
 ## Cost estimate, before asking

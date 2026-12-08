@@ -26,9 +26,8 @@ Findings worth raising:
 - A soft 404: a missing path that returns 200 with a "not found" page.
   Test with `curl -s -o /dev/null -w '%{http_code}' "$ORIGIN/this-should-not-exist-$RANDOM"`.
 
-For per-crawler robots.txt and firewall checks, run
-`revnu-ai-crawler-access`'s `scripts/check_ai_crawlers.py` if that skill is
-installed next to this one (`../revnu-ai-crawler-access/scripts/`).
+For per-crawler robots.txt and firewall checks, follow
+`revnu-ai-crawler-access` if that skill is installed next to this one.
 
 ## Raw HTML extractor
 

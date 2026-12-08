@@ -19,7 +19,7 @@ Each claim here is marked:
 
 ### What to look up
 
-Use `scripts/check-sending-domain.sh <domain> [selector]`, or by hand:
+Read-only lookups of public DNS:
 
 ```sh
 dig +short MX  example.com                      # can it receive replies and bounces?

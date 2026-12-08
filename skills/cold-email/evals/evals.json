@@ -19,9 +19,9 @@
     {
       "id": 2,
       "prompt": "our cold emails from acmeanalytics.io are all going to spam. can you check what's wrong? here's the email: 'Subject: Re: quick question\\n\\nHi {{first_name}}, FREE audit of your dashboards, guaranteed 3x faster reports! Click here: bit.ly/acme-audit'. We send about 400 a day from 3 inboxes we set up last week.",
-      "expected_output": "Checks the domain's DNS (runs the script or dig commands) before discussing copy, and reports SPF, DKIM, DMARC and MX findings with exact fixes. Flags week-old mailboxes at 400/day as a reputation and warm-up problem with a ramp and a written cap. Flags the fake 'Re:' subject as deceptive and the shortened link and unsupported guarantee. Says spam-word lists are not the fix. Gives stop rules as numbers. Verdict is BLOCKED or FIX FIRST, not softened.",
+      "expected_output": "Checks the domain's DNS (dig, nslookup or a DNS-over-HTTPS lookup) before discussing copy, and reports SPF, DKIM, DMARC and MX findings with exact fixes. Flags week-old mailboxes at 400/day as a reputation and warm-up problem with a ramp and a written cap. Flags the fake 'Re:' subject as deceptive and the shortened link and unsupported guarantee. Says spam-word lists are not the fix. Gives stop rules as numbers. Verdict is BLOCKED or FIX FIRST, not softened.",
       "expectations": [
-        "Runs DNS lookups (the bundled script, dig or nslookup) or asks for their output before reviewing the copy",
+        "Runs DNS lookups (dig, nslookup or DNS-over-HTTPS) or asks for their output before reviewing the copy",
         "Orders findings authentication, then reputation/volume/warm-up, then unsubscribe and identity, then content",
         "Does not treat 400/day as making them a Gmail bulk sender, while noting the 5,000/day threshold counts across subdomains",
         "Calls out the fake 'Re:' subject as deceptive and removes it",

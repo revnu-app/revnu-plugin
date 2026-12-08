@@ -18,7 +18,7 @@ description: >
 license: MIT
 metadata:
   author: Revnu
-  version: "1.4.2"
+  version: "1.4.3"
   homepage: https://revnu.com
 ---
 
@@ -105,21 +105,26 @@ exists (see step 7), read it so this run can be compared with it.
    log (fields in surfaces.md): surface, model, date, prompt id, family,
    control flag, full answer text and cited URLs.
 
-5. **Tally.** Run the bundled counter (resolve `scripts/` relative to this
-   SKILL.md; Python 3 stdlib, no network):
+5. **Tally.** Count from the log, controls apart, skipping runs with an
+   `error` (report how many failed). Count with a script over the JSONL
+   (`jq` or an inline one-off), not by eye. A mention is the brand name, an
+   alias or the domain in the answer text, as a whole word,
+   case-insensitive; a citation is a cited URL on the business's domain or
+   a subdomain. Match each competitor the same way, by its names and
+   domain. Report:
+   - mention and citation rates per surface and per family, as k/n with a
+     95% Wilson interval: with p = k/n and z = 1.96,
+     (p + z²/2n ± z·√(p(1−p)/n + z²/4n²)) / (1 + z²/n); write
+     `n/a (0 runs)` when n is 0;
+   - the same mention and citation rates for each competitor;
+   - the most-cited domains;
+   - prompts where a competitor appears and the business never does;
+   - control results.
 
-   ```bash
-   python3 scripts/tally.py runs.jsonl --brand "Acme" --alias "Acme Invoicing" \
-     --domain acme.com --competitor "Rival=rival.com" --competitor "Other=other.io"
-   ```
-
-   It reports mention and citation rates per surface and family with 95%
-   intervals, competitor rates, most-cited domains, prompts where
-   competitors appear and the business never does, and control failures.
    **If a control fails, fix the name matching or read those answers before
-   reporting any other number.** Then read a sample of answers yourself; the
-   counter matches names, it doesn't understand context (a mention can be
-   "avoid Acme").
+   reporting any other number.** Then read a sample of answers yourself;
+   name matching doesn't understand context (a mention can be "avoid
+   Acme").
 
 6. **Review every claim about the business.** From all answers that mention
    it, list each distinct statement about the business, including ones

@@ -17,7 +17,7 @@ description: >
 license: MIT
 metadata:
   author: Revnu
-  version: "1.4.2"
+  version: "1.4.3"
   homepage: https://revnu.com
 ---
 
@@ -66,9 +66,9 @@ message.
 2. **Gate: can it be fetched and indexed?** For each page: final status code
    and redirect chain, `noindex`/`nosnippet` in meta or `X-Robots-Tag`,
    canonical pointing at itself (or a deliberate target), and whether
-   robots.txt allows search crawlers. If `revnu-ai-crawler-access` is
-   installed, run its `scripts/check_ai_crawlers.py` on one page; otherwise
-   use the `curl` checks in the reference. A page that fails here goes to the
+   robots.txt allows search crawlers. Use the `curl` checks in the
+   reference; `revnu-ai-crawler-access`, if installed, covers each AI
+   crawler in depth. A page that fails here goes to the
    top of the fix list and the content checks for it are moot.
 
 3. **Is the content in the raw HTML?** Fetch without JavaScript (`curl`)

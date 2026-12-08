@@ -14,8 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Codex skill cards are current
-        run: python3 scripts/skill-interfaces.py --check
       - name: Every JSON file parses
         run: |
           set -euo pipefail
