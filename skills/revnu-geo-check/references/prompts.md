@@ -77,7 +77,7 @@ results aren't mixed. Compare runs only on ids both runs share.
   overall rates, pooled over many runs, are the numbers to lead with.
 - 5 runs when the user is asking "how often", or when a result sits near a
   decision (1/3 or 2/3).
-- The tally prints a 95% interval. With 6 runs, 2 mentions is "somewhere
+- Report the 95% interval. With 6 runs, 2 mentions is "somewhere
   between roughly 10% and 70%". Say that plainly instead of "33%".
 - Treat a change between two runs as real only when the intervals don't
   overlap, or when the same direction repeats over several weekly runs.

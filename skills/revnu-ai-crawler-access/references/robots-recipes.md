@@ -153,8 +153,7 @@ export default function robots(): MetadataRoute.Robots {
 }
 ```
 
-After the user deploys, re-run `scripts/check_ai_crawlers.py` on the same
-URLs and compare.
+After the user deploys, re-run the checks on the same URLs and compare.
 
 ## Firewall and CDN blocks
 

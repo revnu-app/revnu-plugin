@@ -17,7 +17,7 @@ description: >
 license: MIT
 metadata:
   author: Revnu
-  version: "1.4.2"
+  version: "1.4.3"
   homepage: https://revnu.com
 ---
 
@@ -149,9 +149,9 @@ invoices depend on. Replies can still reach the founder's real inbox. A
 founder writing a handful of one-to-one emails by hand from their own mailbox
 is the exception; say which case this is.
 
-1. **Authentication.** Run
-   `sh scripts/check-sending-domain.sh <sending-domain> [dkim-selector]`
-   (from this skill's folder), or the `dig` commands in the reference. Needed:
+1. **Authentication.** Look up MX, SPF, DMARC and DKIM with the `dig`
+   commands in [references/deliverability.md](references/deliverability.md).
+   Needed:
    one SPF record that includes the sending service, a DKIM key for the
    selector the service signs with, a DMARC record (`p=none` is the minimum
    Gmail and Yahoo accept for bulk senders), and the From domain aligned with

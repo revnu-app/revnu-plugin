@@ -1,6 +1,6 @@
 # Sources
 
-Every platform fact in this skill, its references and `check_ai_crawlers.py`
+Every platform fact in this skill and its references
 was checked against these pages **as of 2026-11-05** unless the row says
 otherwise. Vendors rewrite these pages; re-check before relying on one for a
 decision.
@@ -42,7 +42,7 @@ decision.
 - **Claude-Agent.** Named on Anthropic's page; its own article was not found.
 - **Exact user agent strings for Claude-SearchBot, ClaudeBot, Claude-User,
   Googlebot and Bingbot.** The vendors document the product tokens; the
-  full strings in the script are built around those tokens. The token is
+  full strings in crawlers.md are built around those tokens. The token is
   what robots.txt and most bot rules match.
 - **Whether AI crawlers other than Googlebot and Applebot render
   JavaScript.** No vendor page checked says either way.

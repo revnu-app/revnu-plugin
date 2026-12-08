@@ -35,7 +35,7 @@ decision depends on a row, re-open the source.
 | `Claude-User` | Anthropic | Honored (Anthropic says all its bots honor robots.txt) | Blocking it stops Claude retrieving the page for a user's question |
 | `Perplexity-User` | Perplexity | "generally ignores" robots.txt | Doesn't crawl or collect training data |
 | `Meta-ExternalFetcher` | Meta | "may bypass" robots.txt | Fetches single links on request, including agentic tasks |
-| `Google-Agent`, `Google-GeminiNotebook` | Google | Google's user-triggered fetchers "generally ignore" robots.txt | Not checked by the script; listed so a log line isn't a surprise |
+| `Google-Agent`, `Google-GeminiNotebook` | Google | Google's user-triggered fetchers "generally ignore" robots.txt | Not tested in step 2; listed so a log line isn't a surprise |
 
 Anthropic also names `Claude-Agent` for its hosted browsers, documented in a
 separate article not reviewed here (unverified). `anthropic-ai` is not on
@@ -75,6 +75,31 @@ Anthropic's current page; don't recommend rules for it.
   `ai-train=no`. No AI vendor page checked here says it reads them.
 - **`noai` / `noimageai` meta values**: not documented by any vendor checked.
   Meta says it prefers standard robots.txt over such tags.
+
+## User agents to test with
+
+Send these with `curl -A`. `Google-Extended` and `Applebot-Extended` are
+robots.txt tokens only: evaluate robots.txt for them, don't fetch.
+
+| Token | User agent |
+|---|---|
+| Browser baseline | `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36` |
+| `OAI-SearchBot` | `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot` |
+| `GPTBot` | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot` |
+| `ChatGPT-User` | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot` |
+| `Claude-SearchBot` | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +Claude-SearchBot@anthropic.com)` |
+| `ClaudeBot` | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)` |
+| `Claude-User` | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)` |
+| `PerplexityBot` | `Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)` |
+| `Perplexity-User` | `Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)` |
+| `Googlebot` | `Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)` |
+| `Bingbot` | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/131.0.0.0 Safari/537.36` |
+| `Applebot` | `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)` |
+| `Meta-WebIndexer` | `meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/web-crawlers)` |
+| `Meta-ExternalAgent` | `meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/web-crawlers)` |
+| `Meta-ExternalFetcher` | `meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/web-crawlers)` |
+| `CCBot` | `CCBot/2.0 (https://commoncrawl.org/faq/)` |
+| `Bytespider` | `Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; https://zhanzhang.toutiao.com/)` |
 
 ## How robots.txt is read
 
