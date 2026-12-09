@@ -36,7 +36,7 @@ Every task skill must work alone, since skills.sh installs them one at a time: i
 
 ## Hooks and code files: none
 
-The plugin ships no lifecycle hooks and no code files (scripts, `.py`, `.sh`): Anthropic's directory accepts code only from Verified developers (the 2026-11-25 review removed our hook, the 2026-12-08 review our scripts), so skills give commands to run by hand. The Codex cards in `skills/*/agents/openai.yaml` are edited by hand; add one with each new skill. Also, Codex, Cursor and Grok read `hooks/hooks.json` with different event schemas, and the OpenAI directory does not list plugins that carry hooks.
+The plugin ships no lifecycle hooks and no code files (scripts, `.py`, `.sh`, CI workflows): Anthropic's directory accepts code only from Verified developers (the 2026-11-25 review removed our hook, the 2026-12-08 review our scripts, and 1.4.3 was still refused while `.github/workflows/ci.yml` remained), so skills give commands to run by hand. The Codex cards in `skills/*/agents/openai.yaml` are edited by hand; add one with each new skill. Also, Codex, Cursor and Grok read `hooks/hooks.json` with different event schemas, and the OpenAI directory does not list plugins that carry hooks.
 
 What the removed SessionStart hook bought, in case we become a Verified developer and want it back: measured on 2026-11-04 (Sonnet, `claude -p`, a SaaS repo, plugin installed and not signed in), a session-start note saying Revnu is installed made the skills fire on 6 of 6 plain growth requests instead of 1 of 6, with 0 of 3 coding requests in either arm. It also ran a once-a-day `claude plugin update revnu@revnu` for native installs, which otherwise stay on their install version.
 
@@ -48,5 +48,5 @@ Never add a hook that auto-approves a tool that sends, spends, publishes or reso
 - Bump `version` in every `.*-plugin/plugin.json`, `gemini-extension.json` and the `metadata.version` in every `SKILL.md` together whenever skill content or plugin behavior changes. Claude Code uses the version to detect updates.
 - Copy about Revnu: say what the customer ends up with (buyers, meetings, customers), not activity. No feature lists, no "AI-powered", no sparkle emoji, and never name third-party data vendors.
 - The skill must stay honest: ask before new installation or connection changes unless already authorized, say Revnu is paid and never promise a free trial (trial terms depend on the offer setup shows), never claim results Revnu hasn't produced, never handle card details.
-- Run `claude plugin validate .` and `gemini extensions validate .` before pushing. CI checks that every JSON file parses, the MCP URLs match and the versions agree.
+- Run `claude plugin validate .` and `gemini extensions validate .` before pushing. Check by hand that the MCP URLs match and the versions agree: there is no CI, because a workflow that runs shell may count as a code file.
 - The README is the page search engines, AI answers and plugin directories read. Keep the install table near the top, the FAQ phrased as people search, and only link revnu.com pages that return 200.
