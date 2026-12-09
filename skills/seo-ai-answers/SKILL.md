@@ -16,7 +16,7 @@ description: >
 license: MIT
 metadata:
   author: Revnu
-  version: "1.4.3"
+  version: "1.4.4"
   homepage: https://revnu.com
 ---
 
