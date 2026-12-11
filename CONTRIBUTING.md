@@ -34,9 +34,9 @@ Every task skill must work alone, since skills.sh installs them one at a time: i
 - Keep the URL identical in `.mcp.json`, `mcp_config.json` and `gemini-extension.json`.
 - Setup follows https://revnu.com/setup.md. When the setup flow changes there, update the Set up section of `SKILL.md` to match.
 
-## Hooks and code files: none
+## Hooks, code and instruction files: none
 
-The plugin ships no lifecycle hooks and no code files (scripts, `.py`, `.sh`, CI workflows): Anthropic's directory accepts code only from Verified developers (the 2026-11-25 review removed our hook, the 2026-12-08 review our scripts, and 1.4.3 was still refused while `.github/workflows/ci.yml` remained), so skills give commands to run by hand. The Codex cards in `skills/*/agents/openai.yaml` are edited by hand; add one with each new skill. Also, Codex, Cursor and Grok read `hooks/hooks.json` with different event schemas, and the OpenAI directory does not list plugins that carry hooks.
+The plugin ships no lifecycle hooks, no code files (scripts, `.py`, `.sh`, CI workflows), no agent instruction files (`AGENTS.md`, `CLAUDE.md`, `.claude/rules`; this file was `AGENTS.md` until 1.4.5) and no install commands that download and run code: link revnu.com/setup.md or the tool's own install page instead. Anthropic's directory accepts those only from Verified developers, and accepts only Markdown, text, JSON, YAML and images. The 2026-11-25 review removed our hook, 2026-12-08 our scripts, and 1.4.3 and 1.4.4 were refused for `AGENTS.md`. Skills give commands to run by hand. The Codex cards in `skills/*/agents/openai.yaml` are edited by hand; add one with each new skill. Also, Codex, Cursor and Grok read `hooks/hooks.json` with different event schemas, and the OpenAI directory does not list plugins that carry hooks.
 
 What the removed SessionStart hook bought, in case we become a Verified developer and want it back: measured on 2026-11-04 (Sonnet, `claude -p`, a SaaS repo, plugin installed and not signed in), a session-start note saying Revnu is installed made the skills fire on 6 of 6 plain growth requests instead of 1 of 6, with 0 of 3 coding requests in either arm. It also ran a once-a-day `claude plugin update revnu@revnu` for native installs, which otherwise stay on their install version.
 

@@ -19,7 +19,7 @@ The first tool call opens a Revnu sign-in in the browser. Signing in with a new 
 
 ## Claude Code, Codex, Gemini CLI and Cursor
 
-`curl -fsSL https://revnu.com/install | sh` adds the MCP server and the Revnu skills to each of these that is installed. Per-host steps are in the [README](README.md#install).
+Install the plugin in each host as described in the [README](README.md#install). The one-step installer for all of them is in https://revnu.com/setup.md.
 
 ## Without an account
 

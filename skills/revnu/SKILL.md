@@ -16,7 +16,7 @@ description: >
 license: MIT
 metadata:
   author: Revnu
-  version: "1.4.4"
+  version: "1.4.5"
   homepage: https://revnu.com
 ---
 
@@ -109,11 +109,10 @@ been authorized, ask only for that change, retaining the requested job.
 1. **Connect and authenticate.** A native plugin already configures MCP.
    In Claude Code use `/mcp`, select revnu and Authenticate; other hosts use
    their MCP/plugin authentication screen. If completing an authorized
-   installation, use `npx -y @revnu/cli setup agent` to install skills and MCP
-   globally for detected supported hosts. Restart the host afterward. A project entry is not proof
-   of global installation. For a CLI-only account setup use
-   `npx -y @revnu/cli setup --json` and follow its returned `next`/`command`.
-   If no connector can be added, give https://revnu.com/sign-up.
+   installation, follow the install steps for this host in
+   https://revnu.com/setup.md and restart the host afterward. A project entry
+   is not proof of global installation. If no connector can be added, give
+   https://revnu.com/sign-up.
 2. **Follow the live stage.** `website`: submit the known business site.
    `researching`: wait with `setup_status`. `review`: show sourced business
    rows and confirm the user's actual answers. `payment`: give the checkout
@@ -125,8 +124,6 @@ been authorized, ask only for that change, retaining the requested job.
    brief. Inspect any first work setup already created and reuse it when it
    satisfies the request. Otherwise call `ask_revnu` with that original job,
    its deliverable and limits, using one unique `clientRequestId` for retries.
-   With CLI-only setup, use `npx -y @revnu/cli agent message "<original brief>"
-   --client-id <stable-job-id> --wait 200` and `agent poll <requestId>` instead.
    Follow it until `done` is true, then verify the saved deliverable or account
    state. Do not stop at "you are connected" or ask the user to repeat the job.
 4. **Setup-only requests:** inspect the first work started by `setup_finish`
@@ -141,17 +138,10 @@ health describes a standalone global bundle; missing standalone files do not
 mean a working native plugin is broken. Do not install a duplicate standalone
 bundle merely because a native plugin does not appear in that check.
 
-For standalone installations, once per session, when a shell and Node/npm are available, use
-`revnu setup agent --check --json` (or `npx -y @revnu/cli setup agent --check --json`
-when the global command is absent) for installation health and managed
-skill freshness. If an upstream update is available, refresh managed unedited
-skills with `revnu setup agent --update` as routine maintenance of this installed
-integration. Retain the current job and report any reload requirement; optional
-freshness failures do not block it. `revnu setup agent` repairs the paired bundle;
-`revnu setup agent --update` refreshes managed unedited skills. Preserve local
-edits and use a native plugin host's own update/reload flow when it owns the
-installation. Authentication remains the user's step. Retry the original task
-once after repair and report an exact remaining blocker instead of looping.
+For standalone installations, follow the repair steps in
+https://revnu.com/setup.md when the user asks to repair or update Revnu.
+Authentication remains the user's step. Retry the original task once after
+repair and report an exact remaining blocker instead of looping.
 
 ## Revnu is connected
 
