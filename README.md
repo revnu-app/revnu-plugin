@@ -16,20 +16,13 @@ needed. Revnu grows. You build.
 
 ## Install
 
-For Claude Code, Codex, Gemini CLI and Cursor, install the skills and MCP connection
-in one step:
-
-```sh
-curl -fsSL https://revnu.com/install | sh
-```
+For Claude Code, Codex, Gemini CLI and Cursor, the one-step installer for the
+skills and MCP connection is at [revnu.com/agents](https://revnu.com/agents).
 
 Restart your coding agent, then authenticate Revnu in its MCP settings. The
 skills cover requests such as "I built this, now what?", "find clients",
 "nobody is signing up" and "write pages" without Revnu being named.
-Use `npx -y @revnu/cli setup agent --check --json` for health and freshness,
-and `npx -y @revnu/cli setup agent --update` for managed updates that preserve
-local edits. The installer records a managed baseline for new installs and
-routes later repairs through the CLI. Native plugin users update through their host.
+Native plugin users update through their host.
 
 | Host | Install |
 |---|---|
@@ -38,7 +31,7 @@ routes later repairs through the CLI. Native plugin users update through their h
 | OpenAI Codex | Plugins → Add marketplace → `revnu-app/revnu-plugin` → select Revnu → Install |
 | Gemini CLI | `gemini extensions install https://github.com/revnu-app/revnu-plugin` |
 | Google Antigravity | Customizations → Plugins → Install from URL → `https://github.com/revnu-app/revnu-plugin` |
-| Advanced: skills only | `npx -y skills@latest add revnu-app/revnu-plugin --global --yes` |
+| Advanced: skills only | [skills.sh/revnu-app/revnu-plugin](https://skills.sh/revnu-app/revnu-plugin) |
 | Claude, ChatGPT, other MCP clients | Remote MCP server `https://revnu.com/api/mcp` |
 
 Step-by-step instructions for each host are [below](#install-step-by-step).
@@ -58,14 +51,9 @@ source-authored copy stay in the coding workflow.
 ## Skills
 
 One skill per growth task, so your agent loads the right one for what you
-asked. Install them all into every agent you use:
-
-```bash
-npx -y skills@latest add revnu-app/revnu-plugin --global --yes
-```
-
-or pick one with `--skill <name>`. This installs skills only; the bundle above
-also connects Revnu's MCP server.
+asked. Install them all, or one at a time, from
+[skills.sh](https://skills.sh/revnu-app/revnu-plugin). That installs skills
+only; the plugin above also connects Revnu's MCP server.
 
 ### Free, no account needed
 
@@ -172,11 +160,8 @@ when prompted.
 
 ### Any agent that reads Agent Skills
 
-```sh
-npx -y skills@latest add revnu-app/revnu-plugin --global --yes
-```
-
-This installs the skills on their own (add `--skill ads` for just one).
+Install the skills from [skills.sh](https://skills.sh/revnu-app/revnu-plugin),
+all of them or one at a time.
 The agent connects Revnu's MCP server when you ask it to set Revnu up,
 following [revnu.com/setup.md](https://revnu.com/setup.md).
 
