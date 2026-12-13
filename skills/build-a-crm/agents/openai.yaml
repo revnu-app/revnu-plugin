@@ -1,7 +1,7 @@
 interface:
-  display_name: "Revnu: Build a CRM"
-  short_description: "Build a custom CRM with a reply queue"
+  display_name: "Revnu: Review sales conversations"
+  short_description: "Find buyers waiting for a reply"
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#1C8F4C"
-  default_prompt: "Use $build-a-crm to build a custom crm with a reply queue."
+  default_prompt: "Use $build-a-crm to ask Revnu to identify buyers waiting for a reply and explain who to contact next."

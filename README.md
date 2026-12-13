@@ -211,7 +211,7 @@ Slack, or connect it to Claude or ChatGPT at [revnu.com/mcp](https://revnu.com/m
 ## What's in the plugin
 
 - [`skills/revnu/SKILL.md`](skills/revnu/SKILL.md): default GTM routing, preview, setup continuation and connected execution.
-- Eleven task skills under [`skills/`](skills/): first customers, finding leads, cold email, LinkedIn outreach, ads, SEO and AI answers, results, building a CRM, enriching a CSV, daily sales briefs and the weekly SEO and GEO loop.
+- Eleven task skills under [`skills/`](skills/): first customers, finding leads, cold email, LinkedIn outreach, ads, SEO and AI answers, results, reviewing sales conversations, enriching a CSV, daily sales briefs and the weekly SEO and GEO loop.
 - The Revnu MCP server, `https://revnu.com/api/mcp`. Signing in happens in your browser through OAuth; there is no API key to paste.
 - A manifest for each host: `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/`, `.antigravity-plugin/`, `.grok-plugin/` and `gemini-extension.json`.
 
@@ -234,7 +234,7 @@ the hosted service.
 
 ## What can I ask Revnu?
 
-Try any request below with a local file you have permission to share, or ask for a clearly labeled fictional example. Connect Revnu when you want to use live account data. For a single skill, select its folder through your host's Agent Skills installer.
+Your assistant passes these requests to Revnu, follows the work through and checks the result. If you need to sign in, it keeps your request so you can continue after setup.
 
 | Ask your assistant | Skill |
 |---|---|
@@ -243,4 +243,4 @@ Try any request below with a local file you have permission to share, or ask for
 | Compare workflow runs with actual sends and replies | [daily-sales-brief](skills/daily-sales-brief/SKILL.md) |
 | Choose one page to improve using search and AI evidence | [seo-geo-loop](skills/seo-geo-loop/SKILL.md) |
 
-Connecting live data is optional. The CRM and reporting examples make read-only requests. The shared plugin connection may also have write permissions. The CSV skill asks your assistant to show proposed changes before importing anything. Never put a token in a browser or chat.
+These reviews require a connected Revnu account. Revnu is paid. Your assistant can check a file locally before sharing approved fields with Revnu. Sales report exports stay on your device. The reviews are read-only even if your connection has write permissions. You see proposed changes before any import.
