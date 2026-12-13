@@ -15,7 +15,11 @@ Start with a local, read-only queue. Identify which system owns contacts, deal s
 
 ## Use connected evidence
 
+Before any connected read or upload, call `whoami` and confirm the workspace matches the requested business. Stop connected work on a mismatch. Check scopes. On `setup_pending` follow `setup_status` and its next step if available, otherwise follow the setup link below. Recheck the account before resuming.
+
 Use leads_list with sort last_interaction, following every nextCursor. Keep the workspace and lead ID together. Read lead_get for ambiguous conversations. waitingOn=us suggests reviewing a reply. them means the team wrote last. A null value needs context, especially at Meeting or Proposal. Show the acceptedAt time separately from repliedAt. Do not infer a reply from a connection.
+
+For each ask_revnu job use a unique clientRequestId. Reuse it only for a retry of that same request. If notSent is true, the response belongs to an earlier job. Queue the new job with queue=true or wait for the earlier one to finish before resubmitting. Use interrupt=true only on an explicit request to replace or stop work. Never combine queue and interrupt. Poll agent_message_status with the returned requestId until done or failure. Check background task outcomes before claiming success. A fresh attempt after failure needs a new ID.
 
 ## Deliver the result
 

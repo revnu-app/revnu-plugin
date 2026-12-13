@@ -15,7 +15,11 @@ Choose a buyer question and its intended landing page. Record the exact question
 
 ## Use connected evidence
 
-Use results_get for available SEO and AEO summaries. Record their separate windows and measurement dates. Ask for the individual answer and source evidence if missing. With a connected account use ask_revnu for a requested read-only analysis of Search Console queries and cited pages. Never invent a citation from an aggregate score.
+Before any connected read or upload, call `whoami` and confirm the workspace matches the requested business. Stop connected work on a mismatch. Check scopes. On `setup_pending` follow `setup_status` and its next step if available, otherwise follow the setup link below. Recheck the account before resuming.
+
+Set since in epoch milliseconds for the requested start, defaulting to seven days ago. Preserve the returned window and note any truncation. Use results_get for available SEO and AEO summaries. Record their separate windows and measurement dates. Ask for the individual answer and source evidence if missing. With a connected account use ask_revnu for a requested read-only analysis of Search Console queries and cited pages. Never invent a citation from an aggregate score.
+
+For each ask_revnu job use a unique clientRequestId. Reuse it only for a retry of that same request. If notSent is true, the response belongs to an earlier job. Queue the new job with queue=true or wait for the earlier one to finish before resubmitting. Use interrupt=true only on an explicit request to replace or stop work. Never combine queue and interrupt. Poll agent_message_status with the returned requestId until done or failure. Check background task outcomes before claiming success. A fresh attempt after failure needs a new ID.
 
 ## Deliver the result
 
