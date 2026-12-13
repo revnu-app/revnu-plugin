@@ -241,4 +241,4 @@ Try the [local starter projects](https://github.com/revnu-app/revnu-starters) wi
 | Compare workflow runs with actual sends and replies | [daily-sales-brief](skills/daily-sales-brief/SKILL.md) |
 | Choose one page to improve using search and AI evidence | [seo-geo-loop](skills/seo-geo-loop/SKILL.md) |
 
-Connecting live data is optional. The CRM and reporting projects use scoped read-only tokens. The CSV project prepares a local diff for review. Never put a token in a browser or chat.
+Connecting live data is optional. The CRM and reporting examples make read-only requests. The shared plugin connection may also have write permissions. The CSV project prepares a local diff for review. Never put a token in a browser or chat.
