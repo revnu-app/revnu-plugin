@@ -11,7 +11,7 @@ metadata:
 
 # Daily sales brief
 
-Establish local timezone, report date and audience. With supplied exports separate completed jobs, actual sends, replies, bounces and approvals. Mark missing evidence unknown. If there are no records, give the report layout and list the missing sources.
+Establish local timezone, report date and audience. Keep supplied exports local. Never upload them or their contents to connected tools. With supplied exports separate completed jobs, actual sends, replies, bounces and approvals. Mark missing evidence unknown. If there are no records, give the report layout and list the missing sources.
 
 ## Use connected evidence
 
