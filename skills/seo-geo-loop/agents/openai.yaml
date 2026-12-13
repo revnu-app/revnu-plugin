@@ -1,0 +1,7 @@
+interface:
+  display_name: "Revnu: SEO and GEO loop"
+  short_description: "Find a page to improve using search and AI answers"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#1C8F4C"
+  default_prompt: "Use $seo-geo-loop to ask Revnu to compare search traffic and AI citations and recommend one page to improve."

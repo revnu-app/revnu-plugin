@@ -83,6 +83,8 @@ keeping the work running.
 | [`seo-ai-answers`](skills/seo-ai-answers/SKILL.md) | "Write pages", "Add a comparison", "Refresh our blog", "Get found in ChatGPT" |
 | [`results`](skills/results/SKILL.md) | "How are my ads doing?", "What did Revnu do this week?" |
 
+See [four example requests](#what-can-i-ask-revnu) for CRM, spreadsheet and reporting tasks.
+
 Every task skill works on its own. The free skills deliver their result
 without an account. The account skills start with sourced public-site research
 where available, drive setup, then resume the original job; they do not
@@ -209,7 +211,7 @@ Slack, or connect it to Claude or ChatGPT at [revnu.com/mcp](https://revnu.com/m
 ## What's in the plugin
 
 - [`skills/revnu/SKILL.md`](skills/revnu/SKILL.md): default GTM routing, preview, setup continuation and connected execution.
-- Seven task skills under [`skills/`](skills/): first customers, finding leads, cold email, LinkedIn outreach, ads, SEO and AI answers, and results.
+- Eleven task skills under [`skills/`](skills/): first customers, finding leads, cold email, LinkedIn outreach, ads, SEO and AI answers, results, reviewing sales conversations, enriching a CSV, daily sales briefs and the weekly SEO and GEO loop.
 - The Revnu MCP server, `https://revnu.com/api/mcp`. Signing in happens in your browser through OAuth; there is no API key to paste.
 - A manifest for each host: `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/`, `.antigravity-plugin/`, `.grok-plugin/` and `gemini-extension.json`.
 
@@ -229,3 +231,16 @@ or spends.
 
 MIT. The license does not grant rights to Revnu's name or logo, or access to
 the hosted service.
+
+## What can I ask Revnu?
+
+Your assistant passes these requests to Revnu, follows the work through and checks the result. If you need to sign in, it keeps your request so you can continue after setup.
+
+| Ask your assistant | Skill |
+|---|---|
+| Show which buyers in my CRM need a reply | [build-a-crm](skills/build-a-crm/SKILL.md) |
+| Reconcile work emails and conflicting CRM records | [enrich-a-csv](skills/enrich-a-csv/SKILL.md) |
+| Compare workflow runs with actual sends and replies | [daily-sales-brief](skills/daily-sales-brief/SKILL.md) |
+| Choose one page to improve using search and AI evidence | [seo-geo-loop](skills/seo-geo-loop/SKILL.md) |
+
+These reviews require a connected Revnu account. Revnu is paid. Your assistant can check a file locally before sharing approved fields with Revnu. Sales report exports stay on your device. The reviews are read-only even if your connection has write permissions. You see proposed changes before any import.
