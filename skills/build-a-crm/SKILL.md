@@ -11,7 +11,7 @@ metadata:
 
 # Build a CRM
 
-Start with a local, read-only queue. Identify which system owns contacts, deal stages and sends. Reuse the user's stack. With no existing app, show a minimal queue for an inbound reply, an unanswered message and an accepted invitation. Use fictional examples until connected.
+Start with a local, read-only queue. Identify which system owns contacts, deal stages and sends. Reuse the user's stack. With no existing app, show a minimal queue for an inbound reply, an unanswered message and an accepted invitation. Use authorized local data first. Only use fictional examples when no local input was supplied.
 
 ## Use connected evidence
 
