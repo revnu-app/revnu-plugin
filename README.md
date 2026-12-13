@@ -83,6 +83,8 @@ keeping the work running.
 | [`seo-ai-answers`](skills/seo-ai-answers/SKILL.md) | "Write pages", "Add a comparison", "Refresh our blog", "Get found in ChatGPT" |
 | [`results`](skills/results/SKILL.md) | "How are my ads doing?", "What did Revnu do this week?" |
 
+See [the four builder skills](#what-can-i-build-with-revnu) for local projects.
+
 Every task skill works on its own. The free skills deliver their result
 without an account. The account skills start with sourced public-site research
 where available, drive setup, then resume the original job; they do not
@@ -209,7 +211,7 @@ Slack, or connect it to Claude or ChatGPT at [revnu.com/mcp](https://revnu.com/m
 ## What's in the plugin
 
 - [`skills/revnu/SKILL.md`](skills/revnu/SKILL.md): default GTM routing, preview, setup continuation and connected execution.
-- Seven task skills under [`skills/`](skills/): first customers, finding leads, cold email, LinkedIn outreach, ads, SEO and AI answers, and results.
+- Eleven task skills under [`skills/`](skills/): first customers, finding leads, cold email, LinkedIn outreach, ads, SEO and AI answers, results, building a CRM, enriching a CSV, daily sales briefs and the weekly SEO and GEO loop.
 - The Revnu MCP server, `https://revnu.com/api/mcp`. Signing in happens in your browser through OAuth; there is no API key to paste.
 - A manifest for each host: `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/`, `.antigravity-plugin/`, `.grok-plugin/` and `gemini-extension.json`.
 
