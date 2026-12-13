@@ -83,7 +83,7 @@ keeping the work running.
 | [`seo-ai-answers`](skills/seo-ai-answers/SKILL.md) | "Write pages", "Add a comparison", "Refresh our blog", "Get found in ChatGPT" |
 | [`results`](skills/results/SKILL.md) | "How are my ads doing?", "What did Revnu do this week?" |
 
-See [the four builder skills](#what-can-i-build-with-revnu) for local projects.
+See [four example requests](#what-can-i-ask-revnu) for CRM, spreadsheet and reporting tasks.
 
 Every task skill works on its own. The free skills deliver their result
 without an account. The account skills start with sourced public-site research
@@ -232,15 +232,15 @@ or spends.
 MIT. The license does not grant rights to Revnu's name or logo, or access to
 the hosted service.
 
-## What can I build with Revnu?
+## What can I ask Revnu?
 
-Try the [local starter projects](https://github.com/revnu-app/revnu-starters) with sample data. After installing the plugin, use these requests in your assistant. For a single skill, select its folder through your host's Agent Skills installer.
+These skills give your assistant instructions for working with your existing tools. Try a request below with an authorized export or a connected account. For a single skill, select its folder through your host's Agent Skills installer.
 
 | Ask your assistant | Skill |
 |---|---|
-| Build a custom CRM with a reply queue | [build-a-crm](skills/build-a-crm/SKILL.md) |
+| Show which buyers in my CRM need a reply | [build-a-crm](skills/build-a-crm/SKILL.md) |
 | Reconcile work emails and conflicting CRM records | [enrich-a-csv](skills/enrich-a-csv/SKILL.md) |
 | Compare workflow runs with actual sends and replies | [daily-sales-brief](skills/daily-sales-brief/SKILL.md) |
 | Choose one page to improve using search and AI evidence | [seo-geo-loop](skills/seo-geo-loop/SKILL.md) |
 
-Connecting live data is optional. The CRM and reporting examples make read-only requests. The shared plugin connection may also have write permissions. The CSV project prepares a local diff for review. Never put a token in a browser or chat.
+Connecting live data is optional. The CRM and reporting examples make read-only requests. The shared plugin connection may also have write permissions. The CSV skill asks your assistant to show proposed changes before importing anything. Never put a token in a browser or chat.
