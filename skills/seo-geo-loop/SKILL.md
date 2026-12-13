@@ -11,7 +11,7 @@ metadata:
 
 # SEO and GEO loop
 
-Choose a buyer question and its intended landing page. Record the exact question, engine, locale and date. From supplied exports group traffic by page and period once, even if several models answered. Count brand mentions separately from links to the user's domain. Exclude failed probes from the denominator.
+Choose a buyer question and its intended landing page. Record the exact question, engine, locale and date. From supplied exports group traffic by page and period once, even if several models answered. Count brand mentions separately from links to the user's domain. Exclude failed probes from the denominator and report their count. With no successful probes, report visibility and citation metrics as unknown.
 
 ## Use connected evidence
 
