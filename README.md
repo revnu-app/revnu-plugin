@@ -234,7 +234,7 @@ the hosted service.
 
 ## What can I ask Revnu?
 
-These skills give your assistant instructions for working with your existing tools. Try a request below with an authorized export or a connected account. For a single skill, select its folder through your host's Agent Skills installer.
+Try any request below with a local file you have permission to share, or ask for a clearly labeled fictional example. Connect Revnu when you want to use live account data. For a single skill, select its folder through your host's Agent Skills installer.
 
 | Ask your assistant | Skill |
 |---|---|
