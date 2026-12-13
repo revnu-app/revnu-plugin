@@ -15,7 +15,7 @@ Establish local timezone, report date and audience. With supplied exports separa
 
 ## Use connected evidence
 
-Before any connected read or upload, call `whoami` and confirm the workspace matches the requested business. Stop connected work on a mismatch. Check scopes. On `setup_pending` follow `setup_status` and its next step if available, otherwise follow the setup link below. Recheck the account before resuming.
+Before using any connected tool, call `whoami` and confirm the workspace matches the requested business. Stop connected work on a mismatch. Check scopes. On `setup_pending`, read `setup_status` if available and explain the remaining step. A read request never authorizes setup. Get explicit authorization before any installation, connection, payment step, setup_finish or other setup change. If setup tools are unavailable, offer the setup link below. Recheck the account before resuming.
 
 Read results_get and retain the returned window. Since runs through now, so a rolling day rarely equals yesterday. Use workflows_list, workflow_runs and review_list for context. Label runs outside the window. A route total can be lifetime. For a calendar day request corroborate with timestamped delivery evidence if accessible, otherwise label the limitation. Do not infer individual sends from a workflow status.
 

@@ -15,7 +15,7 @@ Choose a buyer question and its intended landing page. Record the exact question
 
 ## Use connected evidence
 
-Before any connected read or upload, call `whoami` and confirm the workspace matches the requested business. Stop connected work on a mismatch. Check scopes. On `setup_pending` follow `setup_status` and its next step if available, otherwise follow the setup link below. Recheck the account before resuming.
+Before using any connected tool, call `whoami` and confirm the workspace matches the requested business. Stop connected work on a mismatch. Check scopes. On `setup_pending`, read `setup_status` if available and explain the remaining step. A read request never authorizes setup. Get explicit authorization before any installation, connection, payment step, setup_finish or other setup change. If setup tools are unavailable, offer the setup link below. Recheck the account before resuming.
 
 Set since in epoch milliseconds for the requested start, defaulting to seven days ago. Preserve the returned window and note any truncation. Use results_get for available SEO and AEO summaries. Record their separate windows and measurement dates. Ask for the individual answer and source evidence if missing. With a connected account use ask_revnu for a requested read-only analysis of Search Console queries and cited pages. Never invent a citation from an aggregate score.
 

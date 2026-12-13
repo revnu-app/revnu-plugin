@@ -15,7 +15,7 @@ Start with a local, read-only queue. Identify which system owns contacts, deal s
 
 ## Use connected evidence
 
-Before any connected read or upload, call `whoami` and confirm the workspace matches the requested business. Stop connected work on a mismatch. Check scopes. On `setup_pending` follow `setup_status` and its next step if available, otherwise follow the setup link below. Recheck the account before resuming.
+Before using any connected tool, call `whoami` and confirm the workspace matches the requested business. Stop connected work on a mismatch. Check scopes. On `setup_pending`, read `setup_status` if available and explain the remaining step. A read request never authorizes setup. Get explicit authorization before any installation, connection, payment step, setup_finish or other setup change. If setup tools are unavailable, offer the setup link below. Recheck the account before resuming.
 
 Use leads_list with sort last_interaction, following every nextCursor. Keep the workspace and lead ID together. Read lead_get for ambiguous conversations. waitingOn=us suggests reviewing a reply. them means the team wrote last. A null value needs context, especially at Meeting or Proposal. Show the acceptedAt time separately from repliedAt. Do not infer a reply from a connection.
 
