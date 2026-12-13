@@ -1,0 +1,7 @@
+interface:
+  display_name: "Revnu: Enrich a CSV"
+  short_description: "Reconcile work emails and conflicting CRM records"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#1C8F4C"
+  default_prompt: "Use $enrich-a-csv to reconcile work emails and conflicting crm records."

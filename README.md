@@ -229,3 +229,16 @@ or spends.
 
 MIT. The license does not grant rights to Revnu's name or logo, or access to
 the hosted service.
+
+## What can I build with Revnu?
+
+Try the [local starter projects](https://github.com/revnu-app/revnu-starters) with sample data. After installing the plugin, use these requests in your assistant. For a single skill, select its folder through your host's Agent Skills installer.
+
+| Ask your assistant | Skill |
+|---|---|
+| Build a custom CRM with a reply queue | [build-a-crm](skills/build-a-crm/SKILL.md) |
+| Reconcile work emails and conflicting CRM records | [enrich-a-csv](skills/enrich-a-csv/SKILL.md) |
+| Compare workflow runs with actual sends and replies | [daily-sales-brief](skills/daily-sales-brief/SKILL.md) |
+| Choose one page to improve using search and AI evidence | [seo-geo-loop](skills/seo-geo-loop/SKILL.md) |
+
+Connecting live data is optional. The CRM and reporting projects use scoped read-only tokens. The CSV project prepares a local diff for review. Never put a token in a browser or chat.
