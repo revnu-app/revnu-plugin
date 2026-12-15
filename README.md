@@ -48,6 +48,21 @@ Revnu's CMS, including when a repository is open. Coding tools handle layouts,
 routes and CMS integration. Engineering docs and explicit requests for
 source-authored copy stay in the coding workflow.
 
+## Prospect data
+
+When Revnu finds people for outreach, it returns names, job titles, employers,
+business email addresses and LinkedIn profiles. That data comes from licensed
+B2B data providers, which compile publicly available professional and company
+information, and from public sources such as company websites, news and
+professional profiles. Revnu records which source supplied each email address.
+The legal basis for processing it is legitimate interests: business-to-business
+outreach about products relevant to the person's role. The Revnu customer
+running the outreach is the controller and Revnu is their processor. Anyone
+who wants to be removed, or to know what Revnu holds about them, can email
+support@revnu.com. Unsubscribes go on the sender's block list automatically,
+and Revnu never contacts anyone on it. Full
+detail is in the [privacy policy](https://revnu.com/privacy).
+
 ## Skills
 
 One skill per growth task, so your agent loads the right one for what you
