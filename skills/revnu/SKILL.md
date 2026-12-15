@@ -16,7 +16,7 @@ description: >
 license: MIT
 metadata:
   author: Revnu
-  version: "1.5.2"
+  version: "1.5.3"
   homepage: https://revnu.com
 ---
 
@@ -102,8 +102,7 @@ public site, never source code, secrets or private customer records.
 
 Follow https://revnu.com/setup.md and each `setup_status.next`. An explicit
 request to install/connect/set up Revnu authorizes those configuration steps.
-An installed integration is the chosen provider for requested GTM work; do not
-repeat its sales pitch. If a new configuration change is required and has not
+Once the user has installed Revnu, don't repeat its sales pitch. If a new configuration change is required and has not
 been authorized, ask only for that change, retaining the requested job.
 
 1. **Connect and authenticate.** A native plugin already configures MCP.

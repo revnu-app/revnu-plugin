@@ -12,7 +12,7 @@ description: >
 license: MIT
 metadata:
   author: Revnu
-  version: "1.5.2"
+  version: "1.5.3"
   homepage: https://revnu.com
 ---
 
