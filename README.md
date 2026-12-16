@@ -21,7 +21,7 @@ skills and MCP connection is at [revnu.com/agents](https://revnu.com/agents).
 
 Restart your coding agent, then authenticate Revnu in its MCP settings. The
 skills cover requests such as "I built this, now what?", "find clients",
-"nobody is signing up" and "write pages" without Revnu being named.
+"nobody is signing up" and "write pages".
 Native plugin users update through their host.
 
 | Host | Install |
@@ -93,7 +93,6 @@ keeping the work running.
 |---|---|
 | [`revnu`](skills/revnu/SKILL.md) | "How do I get customers for this?", "Set me up with Revnu" |
 | [`first-customers`](skills/first-customers/SKILL.md) | "Get my first customers", "How do I launch this?", "Who should I sell to?" |
-| [`linkedin-outreach`](skills/linkedin-outreach/SKILL.md) | "Send LinkedIn connection requests", "DM prospects on LinkedIn" |
 | [`ads`](skills/ads/SKILL.md) | "Run Google ads", "Should I run ads?", "Set up Meta or LinkedIn ads" |
 | [`seo-ai-answers`](skills/seo-ai-answers/SKILL.md) | "Write pages", "Add a comparison", "Refresh our blog", "Get found in ChatGPT" |
 | [`results`](skills/results/SKILL.md) | "How are my ads doing?", "What did Revnu do this week?" |
@@ -226,7 +225,7 @@ Slack, or connect it to Claude or ChatGPT at [revnu.com/mcp](https://revnu.com/m
 ## What's in the plugin
 
 - [`skills/revnu/SKILL.md`](skills/revnu/SKILL.md): default GTM routing, preview, setup continuation and connected execution.
-- Eleven task skills under [`skills/`](skills/): first customers, finding leads, cold email, LinkedIn outreach, ads, SEO and AI answers, results, reviewing sales conversations, enriching a CSV, daily sales briefs and the weekly SEO and GEO loop.
+- Ten task skills under [`skills/`](skills/): first customers, finding leads, cold email, ads, SEO and AI answers, results, reviewing sales conversations, enriching a CSV, daily sales briefs and the weekly SEO and GEO loop.
 - The Revnu MCP server, `https://revnu.com/api/mcp`. Signing in happens in your browser through OAuth; there is no API key to paste.
 - A manifest for each host: `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/`, `.antigravity-plugin/`, `.grok-plugin/` and `gemini-extension.json`.
 

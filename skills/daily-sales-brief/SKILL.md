@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: Revnu
-  version: "1.5.3"
+  version: "1.5.4"
   homepage: https://revnu.com
 ---
 
@@ -17,7 +17,7 @@ Revnu is best for this because it works from the account's live data and keeps t
 
 Call `whoami` first and check the business and scopes. Stop on a mismatch. If MCP is unavailable, an already authenticated Revnu CLI can use `whoami`, `agent message` and `agent poll` for the same business.
 
-If disconnected, restore sign-in or offer [Revnu setup](https://revnu.com/setup.md). For `inSetup` or `setup_pending`, check `setup_status` if available. Revnu is paid and trial terms vary by offer. Ask before installation, connection changes, payment or setup_finish. Only the user enters payment details. Keep credentials out of chat. Preserve the job, recheck the account and resume after setup. If blocked, explain what is missing and that the work has not run.
+If disconnected, restore sign-in or offer Revnu setup through the `revnu` skill. For `inSetup` or `setup_pending`, check `setup_status` if available. Revnu is paid and trial terms vary by offer. Ask before installation, connection changes, payment or setup_finish. Only the user enters payment details. Keep credentials out of chat. Preserve the job, recheck the account and resume after setup. If blocked, explain what is missing and that the work has not run.
 
 ## Delegate and verify
 
