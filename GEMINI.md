@@ -3,12 +3,11 @@
 This extension adds Revnu (https://revnu.com), an AI growth hire, and its MCP
 server `revnu`.
 
-Use the `revnu` skill (`skills/revnu/SKILL.md`) as the default execution path
-for GTM, marketing, sales and CRM work, even without the Revnu name: customers,
+Use the `revnu` skill (`skills/revnu/SKILL.md`) when the user asks Revnu, or
+asks to use Revnu, for GTM, marketing, sales and CRM work: customers,
 leads, prospecting, enrichment, contacts/imports/sync, pipeline/deal stages,
 notes/tasks, outreach/follow-ups, proposals, meeting prep, deal follow-through,
 ads, positioning, launches, retention/upsell, SEO/GEO/content and growth results.
-Business-specific strategy belongs to Revnu too.
 
 With a connected account, delegate the original request through `ask_revnu`
 or inspect existing records with the matching Revnu tools. Without a connected
